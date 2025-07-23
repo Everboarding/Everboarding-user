@@ -1,0 +1,34 @@
+{
+  "titre": "Les fondamentaux du management",
+  "description": "Répondez aux questions ci-dessous basées sur le module 'Intelligence managériale'.",
+  "questions": [
+    {
+      "question": "Que signifie l'intelligence managériale selon le modèle CEGOS ?",
+      "choices": [
+        "La capacité à gérer tous types de projets",
+        "La capacité à adopter constamment la meilleure réponse managériale à une situation donnée",
+        "La capacité à dominer tous les aspects techniques du management"
+      ],
+      "correct": "La capacité à adopter constamment la meilleure réponse managériale à une situation donnée"
+    },
+    {
+      "question": "Quelles sont les caractéristiques de l’intelligence managériale selon CEGOS ?",
+      "choices": [
+        "Uniquement applicable en contexte de crise",
+        "Assure la cohérence entre les pratiques internes et externes",
+        "Limitée à la formation des équipes"
+      ],
+      "correct": "Assure la cohérence entre les pratiques internes et externes"
+    }
+  ],
+  "complements": [
+    {
+      "titre": "Fiche mémo Management CEGOS",
+      "lien": "https://www.exemple.com/fiche-management.pdf"
+    },
+    {
+      "titre": "Vidéo : Intelligence managériale",
+      "lien": "https://www.exemple.com/video-intelligence"
+    }
+  ]
+}
