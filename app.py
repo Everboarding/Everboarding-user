@@ -16,10 +16,7 @@ st.title("📚 EVERBOARDING - Générateur d'exercices d’ancrage")
 st.markdown("Bienvenue ! Déposez un support de formation pour générer automatiquement des exercices d’ancrage adaptés.")
 st.markdown("---")
 
-# Upload du fichier
 uploaded_file = st.file_uploader("📎 Déposez un fichier pédagogique (.pptx)", type=["pptx"])
-
-# Initialiser la variable globale
 texte_extrait = ""
 
 if uploaded_file:
@@ -45,11 +42,12 @@ if uploaded_file:
 
     os.remove(temp_path)
 
+# Génération d'exercices
+# ... tout ton code au-dessus reste inchangé
+
 # Bouton génération d'exercices
 if st.button("🎯 Générer des exercices d’ancrage") and texte_extrait:
     with st.spinner("Génération en cours…"):
-
-        # Limiter la taille du texte pour ne pas dépasser les limites GPT
         texte_limite = texte_extrait[:3000]
 
         prompt = f"""
@@ -75,6 +73,58 @@ if st.button("🎯 Générer des exercices d’ancrage") and texte_extrait:
             result = response.choices[0].message.content
             st.markdown("### 🧠 Exercices générés")
             st.text_area("Résultat généré :", value=result, height=400)
+
+            # ---- Affichage du questionnaire uniquement ici ----
+            questions = {
+                1: {
+                    "question": "Qu'est-ce que l'intelligence managériale ?",
+                    "options": [
+                        "a) Capacité à donner des ordres",
+                        "b) Capacité à se détendre et à ne rien faire",
+                        "c) Capacité à mettre en œuvre la meilleure réponse à une situation donnée"
+                    ]
+                },
+                2: {
+                    "question": "Quelle est l’une des caractéristiques de l’intelligence managériale ?",
+                    "options": [
+                        "a) Favorise l’implication personnelle du manager",
+                        "b) Favorise le favoritisme",
+                        "c) Favorise la procrastination"
+                    ]
+                },
+                3: {
+                    "question": "Quels sont les trois moindres coûts d’un management efficace ?",
+                    "options": [
+                        "a) Coûts économiques, sociaux et en stress",
+                        "b) Coûts de la pause café, du déjeuner, et des imprimantes"
+                    ]
+                }
+            }
+
+            st.markdown("## 🧠 Questionnaire d’ancrage")
+            st.markdown("Répondez aux questions ci-dessous et validez à la fin.")
+
+            for i, q in questions.items():
+                st.radio(q["question"], q["options"], key=f"q{i}")
+
+            if st.checkbox("Valider mes réponses", key="submitted"):
+                bonnes_reponses = {
+                    1: "c) Capacité à mettre en œuvre la meilleure réponse à une situation donnée",
+                    2: "a) Favorise l’implication personnelle du manager",
+                    3: "a) Coûts économiques, sociaux et en stress"
+                }
+
+                st.write("## Résultats 🧠")
+
+                for i in questions:
+                    user_answer = st.session_state.get(f"q{i}", "")
+                    bonne = bonnes_reponses[i]
+
+                    if user_answer == bonne:
+                        st.success(f"✅ Q{i} : Bonne réponse !")
+                    else:
+                        st.error(f"❌ Q{i} : Mauvaise réponse.")
+                        st.info(f"✔️ Bonne réponse : {bonne}")
 
         except Exception as e:
             st.error(f"Erreur lors de l'appel à l'API OpenAI : {str(e)}")
