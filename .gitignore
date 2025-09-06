@@ -1,0 +1,26 @@
+# Python / venv
+.venv/
+__pycache__/
+*.pyc
+
+# VS Code
+.vscode/
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# Données locales / POC (ne pas versionner)
+data/**/*.json
+data/**/poc_requests/
+data/**/exercices*.json
+data/**/slides.pptx
+data/**/pasted.txt
+data/
+temp_uploads/
+
+# OS
+.DS_Store
+Thumbs.db
+.env
+temp_uploads/
+data/

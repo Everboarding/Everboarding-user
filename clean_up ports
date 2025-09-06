@@ -1,0 +1,34 @@
+# Plage à adapter selon tes besoins :
+$ports = 8500..8599
+
+# Lister PID par port et tuer
+foreach ($p in $ports) {
+  $lines = netstat -ano | Select-String ":$p\s" | ForEach-Object { $_.Line }
+  if ($lines) {
+    $pids = $lines | ForEach-Object { ($_ -split '\s+')[-1] } | Select-Object -Unique
+    foreach ($pid in $pids) {
+      try { Stop-Process -Id $pid -Force -ErrorAction Stop } catch {}
+    }
+  }
+}
+
+# Vérifier que c'est bien clean
+foreach ($p in $ports) {
+  if (netstat -ano | Select-String ":$p\s") { "$p encore utilisé" } else { "$p libre" }
+}
+# tuer les ports un par un:
+#etape 1 - trouver le PID qui écoute le port
+netstat -ano | findstr :8513 (exemple)
+#etape 2 - tuer ce PID
+taskkill /PID <PID> /F 
+# ou
+Stop-Process -Id <PID> -Force (ellustration: ou Stop-Process -Id 3752 -Force)
+#etape 3 (optionnel): vérifier que c'est bien libre
+netstat -ano | findstr :8513
+#etape 4 - libérer le port
+streamlit run poc_request.py --server.port 8516
+# ou laisser Streamlit choisir un port libre automatiquement :
+streamlit run poc_request.py --server.port 0
+#tout faire en une ligne une fois le PID trouvé
+(Get-NetTCPConnection -LocalPort 8513 -State Listen -ErrorAction SilentlyContinue).OwningProcess |
+  Sort-Object -Unique | ForEach-Object { Stop-Process -Id $_ -Force }
